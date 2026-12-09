@@ -1,0 +1,35 @@
+[
+  {
+    "id": "1",
+    "titre": "Festival de musique andalouse",
+    "categorie": "Concert",
+    "date": "2027-01-15T19:00:00",
+    "lieu": "Théâtre municipal",
+    "prix": 50,
+    "placesDisponibles": 100,
+    "description": "Soirée de musique andalouse (événement fictif).",
+    "imageUrl": ""
+  },
+  {
+    "id": "2",
+    "titre": "Exposition de peinture contemporaine",
+    "categorie": "Exposition",
+    "date": "2027-01-20T10:00:00",
+    "lieu": "Galerie d'art",
+    "prix": 0,
+    "placesDisponibles": 200,
+    "description": "Exposition de jeunes artistes (événement fictif).",
+    "imageUrl": ""
+  },
+  {
+    "id": "3",
+    "titre": "Pièce de théâtre : La Perle rare",
+    "categorie": "Théâtre",
+    "date": "2027-02-02T20:30:00",
+    "lieu": "Salle des fêtes",
+    "prix": 30,
+    "placesDisponibles": 80,
+    "description": "Comédie en un acte (événement fictif).",
+    "imageUrl": ""
+  }
+]
