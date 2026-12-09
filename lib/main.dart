@@ -1,15 +1,9 @@
 import 'package:flutter/material.dart';
-import 'data/event_repository.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'presentation/screens/home_screen.dart';
 
-Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-
-  final events = await EventRepository().fetchEvents();
-  for (final e in events) {
-    print('${e.titre} - ${e.date} - ${e.prix} MAD');
-  }
-
-  runApp(const MyApp());
+void main() {
+  runApp(const ProviderScope(child: MyApp()));
 }
 
 class MyApp extends StatelessWidget {
@@ -18,9 +12,8 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const MaterialApp(
-      home: Scaffold(
-        body: Center(child: Text('Test : regarde la console !')),
-      ),
+      title: 'Agenda culturel',
+      home: HomeScreen(),
     );
   }
 }
