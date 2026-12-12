@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../porviders/event_providers.dart';
+import '../providers/event_providers.dart';
+import '../../domain/event.dart';
+import 'event_detail_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -38,6 +40,14 @@ class HomeScreen extends ConsumerWidget {
                   '${e.date.day}/${e.date.month}/${e.date.year}',
                 ),
                 isThreeLine: true,
+                onTap: () {
+                 Navigator.push(
+                 context,
+                 MaterialPageRoute(
+                 builder: (context) => EventDetailScreen(event: e),
+                    ),
+                  );
+                },
                 trailing: Text(
                   e.prix == 0 ? 'Gratuit' : '${e.prix.toStringAsFixed(0)} MAD',
                 ),
