@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/event_providers.dart';
-import 'event_detail_screen.dart';
+import '../widgets/event_card.dart';
+import 'favorites_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -13,7 +14,21 @@ class HomeScreen extends ConsumerWidget {
     final selected = ref.watch(selectedCategoryProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Agenda culturel')),
+      appBar: AppBar(
+        title: const Text('Agenda culturel'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.favorite),
+            tooltip: 'Mes favoris',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const FavoritesScreen()),
+              );
+            },
+          ),
+        ],
+      ),
       body: Column(
         children: [
           Padding(
@@ -78,33 +93,7 @@ class HomeScreen extends ConsumerWidget {
                 }
                 return ListView.builder(
                   itemCount: events.length,
-                  itemBuilder: (context, index) {
-                    final e = events[index];
-                    return Card(
-                      child: ListTile(
-                        title: Text(e.titre),
-                        subtitle: Text(
-                          '${e.categorie} • ${e.lieu}\n'
-                          '${e.date.day}/${e.date.month}/${e.date.year}',
-                        ),
-                        isThreeLine: true,
-                        onTap: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) =>
-                                  EventDetailScreen(event: e),
-                            ),
-                          );
-                        },
-                        trailing: Text(
-                          e.prix == 0
-                              ? 'Gratuit'
-                              : '${e.prix.toStringAsFixed(0)} MAD',
-                        ),
-                      ),
-                    );
-                  },
+                  itemBuilder: (context, index) => EventCard(event: events[index]),
                 );
               },
             ),

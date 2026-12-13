@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../data/event_repository.dart';
 import '../../domain/event.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 final eventRepositoryProvider = Provider<EventRepository>((ref) {
   return EventRepository();
@@ -52,3 +53,32 @@ final filteredEventsProvider = Provider<AsyncValue<List<Event>>>((ref) {
     }).toList();
   });
 });
+// Identifiants des événements favoris, enregistrés sur l'appareil
+class FavoritesNotifier extends Notifier<Set<String>> {
+  static const _key = 'favorites';
+
+  @override
+  Set<String> build() {
+    _load();
+    return {};
+  }
+
+  Future<void> _load() async {
+    final prefs = await SharedPreferences.getInstance();
+    state = (prefs.getStringList(_key) ?? []).toSet();
+  }
+
+  Future<void> toggle(String id) async {
+    final updated = {...state};
+    if (!updated.remove(id)) {
+      updated.add(id);
+    }
+    state = updated;
+
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setStringList(_key, updated.toList());
+  }
+}
+
+final favoritesProvider =
+    NotifierProvider<FavoritesNotifier, Set<String>>(FavoritesNotifier.new);
