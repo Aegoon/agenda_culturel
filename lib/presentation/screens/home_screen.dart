@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/event_providers.dart';
 import '../widgets/event_card.dart';
 import 'favorites_screen.dart';
+import 'tickets_screen.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -17,6 +18,16 @@ class HomeScreen extends ConsumerWidget {
       appBar: AppBar(
         title: const Text('Agenda culturel'),
         actions: [
+          IconButton(
+            icon: const Icon(Icons.confirmation_number),
+            tooltip: 'Mes billets',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const TicketsScreen()),
+              );
+            },
+          ),
           IconButton(
             icon: const Icon(Icons.favorite),
             tooltip: 'Mes favoris',

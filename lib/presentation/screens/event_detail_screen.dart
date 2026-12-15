@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../domain/event.dart';
+import 'booking_screen.dart';
 
 class EventDetailScreen extends StatelessWidget {
   final Event event;
@@ -48,6 +49,17 @@ class EventDetailScreen extends StatelessWidget {
           ),
           const Divider(),
           Text(event.description),
+          const SizedBox(height: 24),
+          ElevatedButton.icon(
+            icon: const Icon(Icons.confirmation_number),
+            label: const Text('Réserver'),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => BookingScreen(event: event)),
+              );
+            },
+          ),
         ],
       ),
     );
