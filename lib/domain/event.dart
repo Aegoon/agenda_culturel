@@ -8,6 +8,7 @@ class Event {
   final int placesDisponibles;
   final String description;
   final String imageUrl;
+  final String? artiste;
 
   const Event({
     required this.id,
@@ -19,5 +20,6 @@ class Event {
     required this.placesDisponibles,
     required this.description,
     required this.imageUrl,
+    this.artiste,
   });
 }

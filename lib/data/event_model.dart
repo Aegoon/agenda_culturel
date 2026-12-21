@@ -12,6 +12,7 @@ class EventModel extends Event {
     required super.placesDisponibles,
     required super.description,
     required super.imageUrl,
+    super.artiste,
   });
 
 factory EventModel.fromJson(Map<String ,dynamic> json){
@@ -25,6 +26,7 @@ factory EventModel.fromJson(Map<String ,dynamic> json){
   placesDisponibles: json['placesDisponibles'] as int, 
   description: json['description'] as String, 
   imageUrl: json['imageUrl'] as String ,
+  artiste: json['artiste'] as String?,
   );
 }
 }
