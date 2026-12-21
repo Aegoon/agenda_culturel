@@ -1,0 +1,23 @@
+[
+  {
+    "id": "1",
+    "nom": "Orchestre andalou",
+    "categorie": "Concert",
+    "description": "Ensemble de musique andalouse (artiste fictif).",
+    "imageUrl": ""
+  },
+  {
+    "id": "2",
+    "nom": "Collectif Pinceaux",
+    "categorie": "Exposition",
+    "description": "Groupe de jeunes peintres (artiste fictif).",
+    "imageUrl": ""
+  },
+  {
+    "id": "3",
+    "nom": "Troupe La Perle",
+    "categorie": "Théâtre",
+    "description": "Compagnie de théâtre (artiste fictif).",
+    "imageUrl": ""
+  }
+]

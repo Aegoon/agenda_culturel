@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1",
+    "nom": "Théâtre municipal",
+    "ville": "Ma ville",
+    "adresse": "Place du Théâtre",
+    "description": "Grande salle de spectacle (lieu fictif).",
+    "imageUrl": ""
+  },
+  {
+    "id": "2",
+    "nom": "Galerie d'art",
+    "ville": "oujda",
+    "adresse": "Rue des Arts",
+    "description": "Galerie d'expositions (lieu fictif).",
+    "imageUrl": ""
+  },
+  {
+    "id": "3",
+    "nom": "Salle des fêtes",
+    "ville": "oujda",
+    "adresse": "Avenue Centrale",
+    "description": "Salle polyvalente (lieu fictif).",
+    "imageUrl": ""
+  }
+]
