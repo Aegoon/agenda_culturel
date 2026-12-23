@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../domain/event.dart';
+import '../widgets/black_app_bar.dart';
 import '../widgets/event_card.dart';
 
 class EventsListScreen extends StatelessWidget {
@@ -17,18 +18,28 @@ class EventsListScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title)),
+      appBar: blackAppBar(),
       body: ListView(
-        padding: const EdgeInsets.all(8),
         children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+            child: Text(
+              title,
+              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
+            ),
+          ),
           if (subtitle != null && subtitle!.isNotEmpty)
             Padding(
-              padding: const EdgeInsets.all(8),
-              child: Text(subtitle!),
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+              child: Text(
+                subtitle!,
+                style: const TextStyle(color: Colors.grey, fontSize: 15),
+              ),
             ),
+          const Divider(height: 1, indent: 16, endIndent: 16),
           if (events.isEmpty)
             const Padding(
-              padding: EdgeInsets.all(24),
+              padding: EdgeInsets.all(32),
               child: Center(child: Text('Aucun événement pour le moment')),
             ),
           for (final e in events) EventCard(event: e),

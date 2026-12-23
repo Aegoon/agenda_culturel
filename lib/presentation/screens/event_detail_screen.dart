@@ -1,65 +1,146 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/event.dart';
-import 'booking_screen.dart';
+import '../providers/event_providers.dart';
+import '../theme/category_colors.dart';
+import '../utils/short_date.dart';
+import '../widgets/black_app_bar.dart';
+import '../widgets/cover_image.dart';
 
-class EventDetailScreen extends StatelessWidget {
+class EventDetailScreen extends ConsumerWidget {
   final Event event;
 
   const EventDetailScreen({super.key, required this.event});
 
-  String _formatDate(DateTime d) {
-    final heure = d.hour.toString().padLeft(2, '0');
-    final minute = d.minute.toString().padLeft(2, '0');
-    return '${d.day}/${d.month}/${d.year} à $heure:$minute';
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isFavorite = ref.watch(favoritesProvider).contains(event.id);
+    final color = categoryColor(event.categorie);
+
+    return Scaffold(
+      appBar: blackAppBar(
+        actions: [
+          IconButton(
+            icon: Icon(
+              isFavorite ? Icons.favorite : Icons.favorite_border,
+              color: isFavorite ? Colors.red : Colors.white,
+            ),
+            onPressed: () =>
+                ref.read(favoritesProvider.notifier).toggle(event.id),
+          ),
+        ],
+      ),
+      body: ListView(
+        children: [
+          CoverImage(
+            url: event.imageUrl,
+            aspectRatio: 1.6,
+            radius: 0,
+            icon: Icons.theater_comedy,
+          ),
+          Padding(
+            padding: const EdgeInsets.all(20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: color,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        formatShortDate(event.date),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 4),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(color: color),
+                      ),
+                      child: Text(
+                        event.categorie.toUpperCase(),
+                        style: TextStyle(
+                          color: color,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 12,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 14),
+                Text(
+                  event.titre,
+                  style: const TextStyle(
+                    fontSize: 26,
+                    fontWeight: FontWeight.w800,
+                  ),
+                ),
+                const SizedBox(height: 20),
+                _InfoRow(
+                  icon: Icons.calendar_today_outlined,
+                  text: '${formatShortDate(event.date)} à ${formatTime(event.date)}',
+                ),
+                _InfoRow(icon: Icons.place_outlined, text: event.lieu),
+                if (event.artiste != null)
+                  _InfoRow(icon: Icons.person_outline, text: event.artiste!),
+                _InfoRow(
+                  icon: Icons.sell_outlined,
+                  text: event.prix == 0
+                      ? 'Gratuit'
+                      : '${event.prix.toStringAsFixed(0)} MAD',
+                ),
+                _InfoRow(
+                  icon: Icons.event_seat_outlined,
+                  text: '${event.placesDisponibles} places disponibles',
+                ),
+                const SizedBox(height: 12),
+                const Divider(),
+                const SizedBox(height: 12),
+                const Text(
+                  'À propos',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.w800),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  event.description,
+                  style: const TextStyle(fontSize: 16, height: 1.4),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
   }
+}
+
+class _InfoRow extends StatelessWidget {
+  final IconData icon;
+  final String text;
+
+  const _InfoRow({required this.icon, required this.text});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Text(event.titre)),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 6),
+      child: Row(
         children: [
-          if (event.imageUrl.isNotEmpty)
-            Image.network(event.imageUrl, height: 200, fit: BoxFit.cover),
-          Text(
-            event.titre,
-            style: Theme.of(context).textTheme.headlineSmall,
-          ),
-          const SizedBox(height: 8),
-          Chip(label: Text(event.categorie)),
-          const SizedBox(height: 16),
-          ListTile(
-            leading: const Icon(Icons.calendar_today),
-            title: Text(_formatDate(event.date)),
-          ),
-          ListTile(
-            leading: const Icon(Icons.place),
-            title: Text(event.lieu),
-          ),
-          ListTile(
-            leading: const Icon(Icons.payments),
-            title: Text(
-              event.prix == 0 ? 'Gratuit' : '${event.prix.toStringAsFixed(0)} MAD',
-            ),
-          ),
-          ListTile(
-            leading: const Icon(Icons.event_seat),
-            title: Text('${event.placesDisponibles} places disponibles'),
-          ),
-          const Divider(),
-          Text(event.description),
-          const SizedBox(height: 24),
-          ElevatedButton.icon(
-            icon: const Icon(Icons.confirmation_number),
-            label: const Text('Réserver'),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (context) => BookingScreen(event: event)),
-              );
-            },
-          ),
+          Icon(icon, size: 22),
+          const SizedBox(width: 12),
+          Expanded(child: Text(text, style: const TextStyle(fontSize: 16))),
         ],
       ),
     );

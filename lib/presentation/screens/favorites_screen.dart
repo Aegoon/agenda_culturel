@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/event_providers.dart';
 import '../widgets/event_card.dart';
+import '../widgets/black_app_bar.dart';
 
 class FavoritesScreen extends ConsumerWidget {
   const FavoritesScreen({super.key});
@@ -14,7 +15,7 @@ class FavoritesScreen extends ConsumerWidget {
         events.where((e) => favoriteIds.contains(e.id)).toList();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Mes favoris')),
+      appBar: blackAppBar(title: 'Mes favoris'),
       body: favorites.isEmpty
           ? const Center(child: Text('Aucun favori pour le moment'))
           : ListView.builder(
