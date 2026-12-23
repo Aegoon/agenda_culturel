@@ -1,0 +1,33 @@
+import 'package:flutter/material.dart';
+
+class SearchPill extends StatelessWidget {
+  final String hint;
+  final ValueChanged<String> onChanged;
+  final bool autofocus;
+
+  const SearchPill({
+    super.key,
+    required this.hint,
+    required this.onChanged,
+    this.autofocus = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return TextField(
+      autofocus: autofocus,
+      onChanged: onChanged,
+      decoration: InputDecoration(
+        hintText: hint,
+        filled: true,
+        fillColor: const Color(0xFFE5E5E8),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(30),
+          borderSide: BorderSide.none,
+        ),
+      ),
+    );
+  }
+}

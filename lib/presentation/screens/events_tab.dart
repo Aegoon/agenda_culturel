@@ -1,59 +1,98 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../providers/event_providers.dart';
+import '../theme/category_colors.dart';
+import '../widgets/category_pill.dart';
 import '../widgets/event_card.dart';
+import '../widgets/search_pill.dart';
 
-class EventsTab extends ConsumerWidget {
+class EventsTab extends ConsumerStatefulWidget {
   const EventsTab({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<EventsTab> createState() => _EventsTabState();
+}
+
+class _EventsTabState extends ConsumerState<EventsTab> {
+  bool _showSearch = false;
+
+  @override
+  Widget build(BuildContext context) {
     final eventsAsync = ref.watch(filteredEventsProvider);
     final categories = ref.watch(categoriesProvider);
     final selected = ref.watch(selectedCategoryProvider);
 
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(12, 12, 12, 4),
-          child: TextField(
-            decoration: const InputDecoration(
-              hintText: 'Rechercher un événement',
-              prefixIcon: Icon(Icons.search),
-              border: OutlineInputBorder(),
-            ),
-            onChanged: (value) =>
-                ref.read(searchQueryProvider.notifier).set(value),
-          ),
-        ),
+        const SizedBox(height: 16),
         SizedBox(
-          height: 50,
+          height: 44,
           child: ListView(
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             children: [
               Padding(
                 padding: const EdgeInsets.only(right: 8),
-                child: ChoiceChip(
-                  label: const Text('Tous'),
+                child: CategoryPill(
+                  label: 'Tous',
+                  color: Colors.black,
                   selected: selected == null,
-                  onSelected: (_) =>
+                  onTap: () =>
                       ref.read(selectedCategoryProvider.notifier).set(null),
                 ),
               ),
               for (final c in categories)
                 Padding(
                   padding: const EdgeInsets.only(right: 8),
-                  child: ChoiceChip(
-                    label: Text(c),
+                  child: CategoryPill(
+                    label: c,
+                    color: categoryColor(c),
                     selected: selected == c,
-                    onSelected: (_) =>
+                    onTap: () =>
                         ref.read(selectedCategoryProvider.notifier).set(c),
                   ),
                 ),
             ],
           ),
         ),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
+          child: Row(
+            children: [
+              const Expanded(
+                child: Text(
+                  'Prochains événements',
+                  style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
+                ),
+              ),
+              Container(
+                decoration: const BoxDecoration(
+                  color: Color(0xFFEDEDF0),
+                  shape: BoxShape.circle,
+                ),
+                child: IconButton(
+                  icon: Icon(_showSearch ? Icons.close : Icons.tune),
+                  onPressed: () {
+                    setState(() => _showSearch = !_showSearch);
+                    if (!_showSearch) {
+                      ref.read(searchQueryProvider.notifier).set('');
+                    }
+                  },
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (_showSearch)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: SearchPill(
+              hint: 'Rechercher un événement',
+              autofocus: true,
+              onChanged: (value) =>
+                  ref.read(searchQueryProvider.notifier).set(value),
+            ),
+          ),
         Expanded(
           child: eventsAsync.when(
             loading: () => const Center(child: CircularProgressIndicator()),

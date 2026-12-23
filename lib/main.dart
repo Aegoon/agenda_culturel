@@ -11,9 +11,14 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+        return MaterialApp(
       title: 'Agenda culturel',
-      home: HomeScreen(),
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFFD62860)),
+        scaffoldBackgroundColor: Colors.white,
+      ),
+      home: const HomeScreen(),
     );
   }
 }
