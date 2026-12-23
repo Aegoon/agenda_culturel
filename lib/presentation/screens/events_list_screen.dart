@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../domain/event.dart';
 import '../widgets/black_app_bar.dart';
 import '../widgets/event_card.dart';

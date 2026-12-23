@@ -1,17 +1,59 @@
-# agenda_culturel
+# Agenda culturel
 
-A new Flutter project.
+Application mobile Flutter qui présente les événements culturels d'une ville :
+concerts, expositions, théâtre, etc. Projet individuel du cours de développement
+mobile.
 
-## Getting Started
+Dépôt : https://github.com/Aegoon/agenda_culturel
 
-This project is a starting point for a Flutter application.
+## Fonctionnalités
+- Liste des événements avec recherche et filtre par catégorie
+- Détail d'un événement
+- Onglets Lieux et Artistes avec leurs événements
+- Favoris, conservés après la fermeture de l'application
+- Billetterie simulée (réservation, total, « Mes billets »), sans paiement réel
+- Rappels par notification avant un événement (Android)
 
-A few resources to get you started if this is your first Flutter project:
+## Technologies
+- Flutter et Dart 3 (cible : Android)
+- `http` : chargement des données JSON
+- `shared_preferences` : favoris, billets et rappels enregistrés sur l'appareil
+- `flutter_riverpod` : gestion d'état
+- `flutter_local_notifications` et `timezone` : rappels
+- `material_ui` : composants Material
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Architecture
+```
+lib/
+  domain/        entités (Event, Lieu, Artiste, Ticket)
+  data/          modèles JSON, repositories, service de notifications
+  presentation/  providers (état), écrans, widgets, thème
+```
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Gestion d'état
+Le projet utilise **Riverpod** partout. Les données (événements, favoris,
+billets, rappels, filtres) sont gardées dans des providers séparés des écrans.
+Chaque écran lit seulement ce dont il a besoin et se redessine quand la donnée
+change. Les `FutureProvider` gèrent aussi les trois états d'un chargement
+réseau : en cours, réussi, erreur.
+
+## Données
+Les événements, lieux et artistes sont lus avec `http` depuis des fichiers JSON
+du dossier `data/` du dépôt (`events.json`, `lieux.json`, `artistes.json`).
+Les données sont fictives. Une connexion Internet est nécessaire, et le dépôt
+doit être public pour que les fichiers soient accessibles.
+
+## Lancer le projet
+```bash
+flutter pub get
+flutter run
+```
+Tests : `flutter test`
+
+## Limites
+- La billetterie est simulée : les places restantes sont calculées sur
+  l'appareil et aucun serveur n'est utilisé.
+- Les rappels fonctionnent seulement sur Android.
+
+## Auteur
+Projet réalisé seul par  ELOUALI Ismail .

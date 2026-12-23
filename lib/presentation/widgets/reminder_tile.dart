@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../data/notification_service.dart';
 import '../../domain/event.dart';
 import '../providers/reminder_providers.dart';
 import '../theme/app_colors.dart';
@@ -37,26 +36,6 @@ class _ReminderTileState extends ConsumerState<ReminderTile> {
   }
 
   // Bouton temporaire pour tester rapidement (à supprimer à la fin)
-  Future<void> _testNotification() async {
-    final messenger = ScaffoldMessenger.of(context);
-    final service = NotificationService.instance;
-    final granted = await service.requestPermission();
-    if (!granted) {
-      messenger.showSnackBar(
-        const SnackBar(content: Text('Notifications non autorisées')),
-      );
-      return;
-    }
-    await service.schedule(
-      id: 999999,
-      title: 'Test de rappel',
-      body: 'Si tu vois ceci, les notifications fonctionnent !',
-      when: DateTime.now().add(const Duration(seconds: 10)),
-    );
-    messenger.showSnackBar(
-      const SnackBar(content: Text('Notification dans 10 secondes...')),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -105,10 +84,6 @@ class _ReminderTileState extends ConsumerState<ReminderTile> {
                 onChanged: (value) => setState(() => _minutes = value ?? 60),
               ),
             ),
-          TextButton(
-            onPressed: _testNotification,
-            child: const Text('Tester une notification (10 s)'),
-          ),
         ],
       ),
     );
