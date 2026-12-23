@@ -8,6 +8,7 @@ import '../widgets/black_app_bar.dart';
 import '../widgets/cover_image.dart';
 import '../theme/app_colors.dart';
 import 'booking_screen.dart';
+import '../widgets/reminder_tile.dart';
 
 class EventDetailScreen extends ConsumerWidget {
   final Event event;
@@ -152,6 +153,8 @@ class EventDetailScreen extends ConsumerWidget {
                   text: '${event.placesDisponibles} places disponibles',
                 ),
                 const SizedBox(height: 12),
+                const SizedBox(height: 16),
+                ReminderTile(event: event),
                 const Divider(),
                 const SizedBox(height: 12),
                 const Text(
