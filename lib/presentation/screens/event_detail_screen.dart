@@ -6,6 +6,8 @@ import '../theme/category_colors.dart';
 import '../utils/short_date.dart';
 import '../widgets/black_app_bar.dart';
 import '../widgets/cover_image.dart';
+import '../theme/app_colors.dart';
+import 'booking_screen.dart';
 
 class EventDetailScreen extends ConsumerWidget {
   final Event event;
@@ -29,6 +31,50 @@ class EventDetailScreen extends ConsumerWidget {
                 ref.read(favoritesProvider.notifier).toggle(event.id),
           ),
         ],
+      ),
+            bottomNavigationBar: SafeArea(
+        child: Container(
+          padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
+          decoration: const BoxDecoration(
+            color: Colors.white,
+            border: Border(top: BorderSide(color: Color(0xFFE0E0E4))),
+          ),
+          child: Row(
+            children: [
+              Text(
+                event.prix == 0
+                    ? 'Gratuit'
+                    : '${event.prix.toStringAsFixed(0)} MAD',
+                style: const TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                ),
+              ),
+              const SizedBox(width: 20),
+              Expanded(
+                child: FilledButton(
+                  style: FilledButton.styleFrom(
+                    backgroundColor: kAccent,
+                    minimumSize: const Size.fromHeight(50),
+                    shape: const StadiumBorder(),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => BookingScreen(event: event),
+                      ),
+                    );
+                  },
+                  child: const Text(
+                    'Réserver',
+                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
       body: ListView(
         children: [

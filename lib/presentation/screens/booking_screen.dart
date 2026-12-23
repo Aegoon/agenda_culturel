@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../domain/event.dart';
 import '../providers/ticket_providers.dart';
-import '../utils/format.dart';
+import '../theme/app_colors.dart';
+import '../utils/short_date.dart';
+import '../widgets/black_app_bar.dart';
 
 class BookingScreen extends ConsumerStatefulWidget {
   final Event event;
@@ -36,66 +38,102 @@ class _BookingScreenState extends ConsumerState<BookingScreen> {
     final total = event.prix * _quantity;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Réserver')),
-      body: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              event.titre,
-              style: Theme.of(context).textTheme.headlineSmall,
+      appBar: blackAppBar(),
+      body: ListView(
+        padding: const EdgeInsets.all(20),
+        children: [
+          const Text(
+            'Réserver',
+            style: TextStyle(fontSize: 28, fontWeight: FontWeight.w800),
+          ),
+          const SizedBox(height: 16),
+          Text(
+            event.titre,
+            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            '${formatShortDate(event.date)} à ${formatTime(event.date)}',
+            style: const TextStyle(color: Colors.grey, fontSize: 15),
+          ),
+          Text(
+            event.lieu,
+            style: const TextStyle(color: Colors.grey, fontSize: 15),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            '$remaining places restantes',
+            style: const TextStyle(color: kAccent, fontWeight: FontWeight.w600),
+          ),
+          const SizedBox(height: 28),
+          if (remaining <= 0)
+            const Text(
+              'Cet événement est complet.',
+              style: TextStyle(color: Colors.red, fontSize: 16),
+            )
+          else ...[
+            const Text(
+              'Nombre de places',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
             ),
             const SizedBox(height: 8),
-            Text('${formatDateTime(event.date)} • ${event.lieu}'),
-            const SizedBox(height: 4),
-            Text('$remaining places restantes'),
+            Row(
+              children: [
+                IconButton.outlined(
+                  icon: const Icon(Icons.remove),
+                  onPressed:
+                      _quantity > 1 ? () => setState(() => _quantity--) : null,
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Text(
+                    '$_quantity',
+                    style: const TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+                IconButton.outlined(
+                  icon: const Icon(Icons.add),
+                  onPressed: _quantity < maxQuantity
+                      ? () => setState(() => _quantity++)
+                      : null,
+                ),
+              ],
+            ),
+            const SizedBox(height: 28),
+            Text(
+              total == 0
+                  ? 'Total : Gratuit'
+                  : 'Total : ${total.toStringAsFixed(0)} MAD',
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800),
+            ),
             const SizedBox(height: 24),
-            if (remaining <= 0)
-              const Text(
-                'Cet événement est complet.',
-                style: TextStyle(color: Colors.red),
-              )
-            else ...[
-              const Text('Nombre de places'),
-              Row(
-                children: [
-                  IconButton(
-                    icon: const Icon(Icons.remove_circle_outline),
-                    onPressed:
-                        _quantity > 1 ? () => setState(() => _quantity--) : null,
-                  ),
-                  Text('$_quantity',
-                      style: Theme.of(context).textTheme.headlineSmall),
-                  IconButton(
-                    icon: const Icon(Icons.add_circle_outline),
-                    onPressed: _quantity < maxQuantity
-                        ? () => setState(() => _quantity++)
-                        : null,
-                  ),
-                ],
-              ),
-              const SizedBox(height: 16),
-              Text(
-                total == 0 ? 'Total : Gratuit' : 'Total : ${total.toStringAsFixed(0)} MAD',
-                style: Theme.of(context).textTheme.titleLarge,
-              ),
-              const SizedBox(height: 24),
-              SizedBox(
-                width: double.infinity,
-                child: ElevatedButton(
-                  onPressed: _confirm,
-                  child: const Text('Confirmer la réservation'),
+            SizedBox(
+              width: double.infinity,
+              height: 52,
+              child: FilledButton(
+                style: FilledButton.styleFrom(
+                  backgroundColor: kAccent,
+                  shape: const StadiumBorder(),
+                ),
+                onPressed: _confirm,
+                child: const Text(
+                  'Confirmer la réservation',
+                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
                 ),
               ),
-              const SizedBox(height: 8),
-              const Text(
+            ),
+            const SizedBox(height: 10),
+            const Center(
+              child: Text(
                 'Paiement simulé : aucun argent n\'est débité.',
-                style: TextStyle(fontSize: 12),
+                style: TextStyle(fontSize: 12, color: Colors.grey),
               ),
-            ],
+            ),
           ],
-        ),
+        ],
       ),
     );
   }

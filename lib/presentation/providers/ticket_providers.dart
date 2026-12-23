@@ -37,7 +37,7 @@ class TicketsNotifier extends Notifier<List<Ticket>> {
 final ticketsProvider =
     NotifierProvider<TicketsNotifier, List<Ticket>>(TicketsNotifier.new);
 
-// Nombre de places déjà réservées pour un événement donné
+// Nombre de places déjà réservées pour un événement
 final bookedPlacesProvider = Provider.family<int, String>((ref, eventId) {
   return ref
       .watch(ticketsProvider)

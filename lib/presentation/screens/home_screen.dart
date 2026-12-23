@@ -4,6 +4,7 @@ import 'artistes_tab.dart';
 import 'events_tab.dart';
 import 'favorites_screen.dart';
 import 'lieux_tab.dart';
+import 'tickets_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -68,6 +69,27 @@ class HomeScreen extends StatelessWidget {
                       Icon(Icons.favorite_border,
                           size: 20, color: Colors.white),
                     ],
+                    
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
+              InkWell(
+                customBorder: const CircleBorder(),
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => const TicketsScreen(),
+                    ),
+                  );
+                },
+                child: const CircleAvatar(
+                  radius: 24,
+                  backgroundColor: grey,
+                  child: Icon(
+                    Icons.confirmation_number_outlined,
+                    color: Colors.white,
                   ),
                 ),
               ),
