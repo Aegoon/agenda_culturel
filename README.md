@@ -1,4 +1,4 @@
-# Agenda culturel
+# Culture 
 
 Application mobile Flutter qui présente les événements culturels d'une ville :
 concerts, expositions, théâtre, etc. Projet individuel du cours de développement
@@ -8,11 +8,14 @@ Dépôt : https://github.com/Aegoon/agenda_culturel
 
 ## Fonctionnalités
 - Liste des événements avec recherche et filtre par catégorie
+- Filtre « Gratuit » dans la barre du haut
 - Détail d'un événement
 - Onglets Lieux et Artistes avec leurs événements
 - Favoris, conservés après la fermeture de l'application
 - Billetterie simulée (réservation, total, « Mes billets »), sans paiement réel
+- QR code sur chaque billet
 - Rappels par notification avant un événement (Android)
+- Thème clair et sombre, selon le réglage du téléphone
 
 ## Technologies
 - Flutter et Dart 3 (cible : Android)
@@ -20,6 +23,7 @@ Dépôt : https://github.com/Aegoon/agenda_culturel
 - `shared_preferences` : favoris, billets et rappels enregistrés sur l'appareil
 - `flutter_riverpod` : gestion d'état
 - `flutter_local_notifications` et `timezone` : rappels
+- `qr_flutter` : QR code des billets
 - `material_ui` : composants Material
 
 ## Architecture
@@ -52,8 +56,10 @@ Tests : `flutter test`
 
 ## Limites
 - La billetterie est simulée : les places restantes sont calculées sur
-  l'appareil et aucun serveur n'est utilisé.
+  l'appareil et aucun serveur n'est utilisé. Le QR code contient seulement
+  l'identifiant du billet, sans vérification à l'entrée.
 - Les rappels fonctionnent seulement sur Android.
+- L'application est disponible en français uniquement.
 
 ## Auteur
-Projet réalisé seul par  ELOUALI Ismail .
+Projet réalisé seul par ELOUALI Ismail.
