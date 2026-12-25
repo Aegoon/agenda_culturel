@@ -50,26 +50,6 @@ final freeOnlyProvider =
     NotifierProvider<FreeOnlyNotifier, bool>(FreeOnlyNotifier.new);
 
 // Périodes proposées, avec leur durée (null = pas de limite)
-enum Period {
-  all('Tout', null),
-  day('24 h', Duration(hours: 24)),
-  week('7 jours', Duration(days: 7)),
-  month('1 mois', Duration(days: 30));
-
-  const Period(this.label, this.duration);
-  final String label;
-  final Duration? duration;
-}
-
-class PeriodNotifier extends Notifier<Period> {
-  @override
-  Period build() => Period.all;
-
-  void set(Period value) => state = value;
-}
-
-final periodProvider =
-    NotifierProvider<PeriodNotifier, Period>(PeriodNotifier.new);
 
 // Événements après application de la recherche et du filtre
 final filteredEventsProvider = Provider<AsyncValue<List<Event>>>((ref) {
@@ -77,18 +57,13 @@ final filteredEventsProvider = Provider<AsyncValue<List<Event>>>((ref) {
   final query = ref.watch(searchQueryProvider).toLowerCase().trim();
   final category = ref.watch(selectedCategoryProvider);
   final freeOnly = ref.watch(freeOnlyProvider);
-  final period = ref.watch(periodProvider);
 
   return eventsAsync.whenData((events) {
-    final now = DateTime.now();
     return events.where((e) {
       final matchTitle = e.titre.toLowerCase().contains(query);
       final matchCategory = category == null || e.categorie == category;
       final matchFree = !freeOnly || e.prix == 0;
-      final limit = period.duration;
-      final matchPeriod = limit == null ||
-          (e.date.isAfter(now) && e.date.isBefore(now.add(limit)));
-      return matchTitle && matchCategory && matchFree && matchPeriod;
+      return matchTitle && matchCategory && matchFree;
     }).toList();
   });
 });

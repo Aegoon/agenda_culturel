@@ -55,35 +55,6 @@ class _EventsTabState extends ConsumerState<EventsTab> {
             ],
           ),
         ),
-                const SizedBox(height: 8),
-        SizedBox(
-          height: 44,
-          child: ListView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 16),
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: CategoryPill(
-                  label: 'Gratuit',
-                  color: Colors.black,
-                  selected: ref.watch(freeOnlyProvider),
-                  onTap: () => ref.read(freeOnlyProvider.notifier).toggle(),
-                ),
-              ),
-              for (final p in Period.values)
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: CategoryPill(
-                    label: p.label,
-                    color: Colors.black,
-                    selected: ref.watch(periodProvider) == p,
-                    onTap: () => ref.read(periodProvider.notifier).set(p),
-                  ),
-                ),
-            ],
-          ),
-        ),
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 20, 16, 8),
           child: Row(
