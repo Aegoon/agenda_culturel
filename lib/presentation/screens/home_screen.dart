@@ -27,14 +27,9 @@ class HomeScreen extends StatelessWidget {
           title: Row(
             children: [
               // Remplace cette icône par ton propre logo
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Icon(Icons.theater_comedy, color: Colors.black),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.asset('assets/icon/icon.png', width: 48, height: 48),
               ),
               const Spacer(),
               InkWell(
