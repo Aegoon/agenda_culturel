@@ -36,7 +36,7 @@ class TicketsScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFE0E0E4)),
+                border: Border.all(color: Theme.of(context).dividerColor)
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
