@@ -4,6 +4,7 @@ import '../providers/ticket_providers.dart';
 import '../theme/app_colors.dart';
 import '../utils/short_date.dart';
 import '../widgets/black_app_bar.dart';
+import '../widgets/ticket_qr.dart';
 
 class TicketsScreen extends ConsumerWidget {
   const TicketsScreen({super.key});
@@ -35,7 +36,7 @@ class TicketsScreen extends ConsumerWidget {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: const Color(0xFFE0E0E4)),
+                border: Border.all(color: Theme.of(context).dividerColor)
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -86,6 +87,19 @@ class TicketsScreen extends ConsumerWidget {
                   Text(
                     'Réf. TKT-${t.id.substring(t.id.length - 6)}',
                     style: const TextStyle(color: Colors.grey, fontSize: 12),
+                  ),
+                                    const SizedBox(height: 10),
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: TextButton.icon(
+                      onPressed: () => showTicketQr(
+                        context,
+                        ticketId: t.id,
+                        title: t.titre,
+                      ),
+                      icon: const Icon(Icons.qr_code),
+                      label: const Text('Voir le QR'),
+                    ),
                   ),
                 ],
               ),

@@ -38,18 +38,32 @@ final categoriesProvider = Provider<List<String>>((ref) {
   final events = ref.watch(eventsProvider).value ?? [];
   return events.map((e) => e.categorie).toSet().toList()..sort();
 });
+// Filtre « gratuit seulement »
+class FreeOnlyNotifier extends Notifier<bool> {
+  @override
+  bool build() => false;
+
+  void toggle() => state = !state;
+}
+
+final freeOnlyProvider =
+    NotifierProvider<FreeOnlyNotifier, bool>(FreeOnlyNotifier.new);
+
+// Périodes proposées, avec leur durée (null = pas de limite)
 
 // Événements après application de la recherche et du filtre
 final filteredEventsProvider = Provider<AsyncValue<List<Event>>>((ref) {
   final eventsAsync = ref.watch(eventsProvider);
   final query = ref.watch(searchQueryProvider).toLowerCase().trim();
   final category = ref.watch(selectedCategoryProvider);
+  final freeOnly = ref.watch(freeOnlyProvider);
 
   return eventsAsync.whenData((events) {
     return events.where((e) {
       final matchTitle = e.titre.toLowerCase().contains(query);
       final matchCategory = category == null || e.categorie == category;
-      return matchTitle && matchCategory;
+      final matchFree = !freeOnly || e.prix == 0;
+      return matchTitle && matchCategory && matchFree;
     }).toList();
   });
 });

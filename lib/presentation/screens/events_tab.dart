@@ -66,8 +66,8 @@ class _EventsTabState extends ConsumerState<EventsTab> {
                 ),
               ),
               Container(
-                decoration: const BoxDecoration(
-                  color: Color(0xFFEDEDF0),
+                decoration:  BoxDecoration(
+                  color: Theme.of(context).colorScheme.surfaceContainerHighest,
                   shape: BoxShape.circle,
                 ),
                 child: IconButton(

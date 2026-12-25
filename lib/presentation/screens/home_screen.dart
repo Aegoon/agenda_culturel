@@ -1,17 +1,21 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../providers/event_providers.dart';
+import '../theme/app_colors.dart';
 import 'artistes_tab.dart';
 import 'events_tab.dart';
 import 'favorites_screen.dart';
 import 'lieux_tab.dart';
 import 'tickets_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     const grey = Color(0xFF3A3A3A);
+    final freeOnly = ref.watch(freeOnlyProvider);
 
     return DefaultTabController(
       length: 3,
@@ -27,16 +31,32 @@ class HomeScreen extends StatelessWidget {
           title: Row(
             children: [
               // Remplace cette icône par ton propre logo
-              Container(
-                width: 48,
-                height: 48,
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: const Icon(Icons.theater_comedy, color: Colors.black),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: Image.asset('assets/icon/icon.png', width: 48, height: 48),
               ),
               const Spacer(),
+                            InkWell(
+                borderRadius: BorderRadius.circular(28),
+                onTap: () => ref.read(freeOnlyProvider.notifier).toggle(),
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                  decoration: BoxDecoration(
+                    color: freeOnly ? kAccent : grey,
+                    borderRadius: BorderRadius.circular(28),
+                  ),
+                  child: const Text(
+                    'Gratuit',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 12),
               InkWell(
                 borderRadius: BorderRadius.circular(28),
                 onTap: () {
