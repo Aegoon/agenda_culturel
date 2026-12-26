@@ -91,7 +91,11 @@ class EventCard extends ConsumerWidget {
                 IconButton(
                   icon: Icon(
                     isFavorite ? Icons.favorite : Icons.favorite_border,
-                    color: isFavorite ? Colors.red : Colors.black,
+                    color: isFavorite
+                        ? Colors.red
+                        : (Theme.of(context).brightness == Brightness.dark
+                            ? Colors.white
+                            : Colors.black),
                   ),
                   onPressed: () =>
                       ref.read(favoritesProvider.notifier).toggle(event.id),

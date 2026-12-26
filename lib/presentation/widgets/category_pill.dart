@@ -16,19 +16,25 @@ class CategoryPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    // En mode sombre, la couleur noire devient blanche
+    final base = (color == Colors.black && isDark) ? Colors.white : color;
+    // Texte lisible sur une pastille remplie
+    final onFill = base == Colors.white ? Colors.black : Colors.white;
+
     return GestureDetector(
       onTap: onTap,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
         decoration: BoxDecoration(
-          color: selected ? color : Colors.transparent,
+          color: selected ? base : Colors.transparent,
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: color, width: 1.5),
+          border: Border.all(color: base, width: 1.5),
         ),
         child: Text(
           label.toUpperCase(),
           style: TextStyle(
-            color: selected ? Colors.white : color,
+            color: selected ? onFill : base,
             fontWeight: FontWeight.w700,
             fontSize: 14,
           ),

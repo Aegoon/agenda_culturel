@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../theme/app_colors.dart';
 
 class SearchPill extends StatelessWidget {
   final String hint;
@@ -14,13 +15,17 @@ class SearchPill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+        final scheme = Theme.of(context).colorScheme;
     return TextField(
       autofocus: autofocus,
       onChanged: onChanged,
+      style: TextStyle(color: scheme.onSurface, fontSize: 16),
+      cursorColor: kAccent,
       decoration: InputDecoration(
         hintText: hint,
+        hintStyle: TextStyle(color: scheme.onSurfaceVariant),
         filled: true,
-        fillColor: const Color(0xFFE5E5E8),
+        fillColor: scheme.surfaceContainerHighest,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
         border: OutlineInputBorder(

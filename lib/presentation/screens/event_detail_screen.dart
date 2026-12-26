@@ -33,12 +33,14 @@ class EventDetailScreen extends ConsumerWidget {
           ),
         ],
       ),
-            bottomNavigationBar: SafeArea(
+                  bottomNavigationBar: SafeArea(
         child: Container(
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 12),
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            border: Border(top: BorderSide(color: Color(0xFFE0E0E4))),
+          decoration: BoxDecoration(
+            color: Theme.of(context).scaffoldBackgroundColor,
+            border: Border(
+              top: BorderSide(color: Theme.of(context).dividerColor),
+            ),
           ),
           child: Row(
             children: [
@@ -49,6 +51,7 @@ class EventDetailScreen extends ConsumerWidget {
                 style: const TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,
+                  color: kAccent,
                 ),
               ),
               const SizedBox(width: 20),
